@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Велосипед — Доставка продуктов</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <!-- Top Premium Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-bicycle neon-bike"></i>
+                <span class="logo-text">ВЕЛОСИПЕД</span>
+                <span class="logo-sub">РАДАР СВЕЖЕСТИ</span>
+            </div>
+
+            <!-- Role Selector Segmented Control -->
+            <div class="role-selector">
+                <button class="role-btn active" data-role="client">
+                    <i class="fa-solid fa-shopping-bag"></i> <span>Клиент</span>
+                </button>
+                <button class="role-btn" data-role="picker">
+                    <i class="fa-solid fa-basket-shopping"></i> <span>Сборщик</span>
+                    <span class="badge" id="picker-tasks-badge">1</span>
+                </button>
+                <button class="role-btn" data-role="manager">
+                    <i class="fa-solid fa-chart-line"></i> <span>Управляющий</span>
+                </button>
+            </div>
+
+            <div class="nav-actions">
+                <div class="user-profile">
+                    <div class="avatar-placeholder"><i class="fa-solid fa-user"></i></div>
+                    <div class="profile-info">
+                        <span class="profile-name">Алексей</span>
+                        <span class="profile-role" id="current-role-indicator">Покупатель</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+        
+        <!-- ==================== VIEW 1: CLIENT (🛒 КЛИЕНТ) ==================== -->
+        <section id="client-view" class="view-section active">
+            <!-- Hero Banner -->
+            <div class="hero-banner" style="background-image: linear-gradient(135deg, rgba(11, 15, 25, 0.9) 30%, rgba(11, 15, 25, 0.4) 100%), url('velocipede_hero.png');">
+                <div class="hero-text">
+                    <div class="hero-tag">Новый формат заказа</div>
+                    <h1>Радар Свежести</h1>
+                    <p>Выбирайте продукты с нужным сроком годности и скидками до 50%.</p>
+                    <div class="hero-buttons">
+                        <a href="#catalog-anchor" class="btn btn-primary">Перейти к покупкам <i class="fa-solid fa-arrow-down"></i></a>
+                    </div>
+                </div>
+                <div class="hero-stats">
+                    <div class="h-stat-card">
+                        <i class="fa-solid fa-leaf text-green"></i>
+                        <div>
+                            <h4>342 кг</h4>
+                            <p>Еды спасено</p>
+                        </div>
+                    </div>
+                    <div class="h-stat-card">
+                        <i class="fa-solid fa-piggy-bank text-orange"></i>
+                        <div>
+                            <h4>-30%</h4>
+                            <p>Средняя скидка</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Anchor for catalog -->
+            <div id="catalog-anchor"></div>
+
+            <!-- Client Workspace: Catalog + Cart Grid -->
+            <div class="workspace-grid">
+                <!-- Products catalog -->
+                <div class="catalog-container">
+                    <div class="section-header">
+                        <h2>Каталог товаров</h2>
+                        <p class="section-desc">Актуальное наличие товаров на полках</p>
+                    </div>
+
+                    <!-- Category Tags Mock -->
+                    <div class="category-tabs">
+                        <button class="cat-tab active"><i class="fa-solid fa-border-all"></i> Все</button>
+                        <button class="cat-tab"><i class="fa-solid fa-cow"></i> Молочное</button>
+                        <button class="cat-tab"><i class="fa-solid fa-apple-whole"></i> Ягоды</button>
+                    </div>
+
+                    <!-- Products Grid (2 Cards with no descriptions) -->
+                    <div class="products-grid" id="catalog-products">
+                        
+                        <!-- CARD 1: MILK -->
+                        <div class="product-card">
+                            <div class="badge-discount">-50% Эко-Скидка</div>
+                            <div class="product-image-container">
+                                <span class="product-image-emoji">🥛</span>
+                                <span class="product-freshness-badge badge-expiry">
+                                    <i class="fa-solid fa-compass"></i> 55% свежести
+                                </span>
+                            </div>
+                            <div class="product-info">
+                                <span class="product-category">Молочное</span>
+                                <h4 class="product-title" style="margin-bottom: 12px;">Молоко 3.2%</h4>
+                                <div class="freshness-tracker-bar" style="margin-bottom: 18px;">
+                                    <div class="tracker-bar-header">
+                                        <span>Срок годности:</span>
+                                        <strong>До завтра (уценка)</strong>
+                                    </div>
+                                    <div class="tracker-bar-track">
+                                        <div class="tracker-bar-fill" style="width: 55%; background-color: var(--accent-red);"></div>
+                                    </div>
+                                </div>
+                                <div class="product-footer">
+                                    <div class="price-box">
+                                        <span class="price-current">45 ₽</span>
+                                        <span class="price-old">90 ₽</span>
+                                    </div>
+                                    <button class="btn-add-cart" title="В корзину"><i class="fa-solid fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CARD 2: STRAWBERRY -->
+                        <div class="product-card">
+                            <div class="badge-discount">-50% Эко-Скидка</div>
+                            <div class="product-image-container">
+                                <span class="product-image-emoji">🍓</span>
+                                <span class="product-freshness-badge badge-expiry">
+                                    <i class="fa-solid fa-compass"></i> 60% свежести
+                                </span>
+                            </div>
+                            <div class="product-info">
+                                <span class="product-category">Ягоды</span>
+                                <h4 class="product-title" style="margin-bottom: 12px;">Клубника 250г</h4>
+                                <div class="freshness-tracker-bar" style="margin-bottom: 18px;">
+                                    <div class="tracker-bar-header">
+                                        <span>Срок годности:</span>
+                                        <strong>До завтра (уценка)</strong>
+                                    </div>
+                                    <div class="tracker-bar-track">
+                                        <div class="tracker-bar-fill" style="width: 60%; background-color: var(--accent-red);"></div>
+                                    </div>
+                                </div>
+                                <div class="product-footer">
+                                    <div class="price-box">
+                                        <span class="price-current">150 ₽</span>
+                                        <span class="price-old">300 ₽</span>
+                                    </div>
+                                    <button class="btn-add-cart" title="В корзину"><i class="fa-solid fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Shopping Cart Sidebar -->
+                <aside class="cart-sidebar">
+                    <div class="cart-header">
+                        <h3><i class="fa-solid fa-cart-shopping text-cyan"></i> Корзина</h3>
+                        <span class="cart-count">2</span>
+                    </div>
+
+                    <div class="cart-content" id="cart-content-area">
+                        <!-- Static Cart Items List -->
+                        <div class="cart-items-list" id="cart-items-container">
+                            
+                            <!-- Item 1 -->
+                            <div class="cart-item">
+                                <div class="cart-item-emoji">🥛</div>
+                                <div class="cart-item-details">
+                                    <span class="cart-item-title">Молоко 3.2%</span>
+                                    <span class="cart-item-freshness-desc"><span class="text-red">55% свежести</span> • 1 шт</span>
+                                </div>
+                                <div class="cart-item-actions">
+                                    <span class="cart-item-price">45 ₽</span>
+                                </div>
+                            </div>
+
+                            <!-- Item 2 -->
+                            <div class="cart-item">
+                                <div class="cart-item-emoji">🍓</div>
+                                <div class="cart-item-details">
+                                    <span class="cart-item-title">Клубника 250г</span>
+                                    <span class="cart-item-freshness-desc"><span class="text-red">60% свежести</span> • 1 шт</span>
+                                </div>
+                                <div class="cart-item-actions">
+                                    <span class="cart-item-price">150 ₽</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- RADAR SLIDER COMPONENT -->
+                        <div class="radar-slider-container">
+                            <div class="radar-header">
+                                <span><i class="fa-solid fa-compass text-green animate-pulse"></i> <strong>Режим Радара:</strong></span>
+                                <span class="radar-status-text" style="background-color: var(--accent-red-dim); color: var(--accent-red); border-color: rgba(239, 68, 68, 0.2);">Эко</span>
+                            </div>
+                            
+                            <!-- Static slider UI -->
+                            <div class="range-slider-wrapper">
+                                <input type="range" min="1" max="3" value="3" class="radar-range-input" style="background: linear-gradient(to right, var(--accent-green) 0%, var(--accent-orange) 50%, var(--accent-red) 100%);">
+                                <div class="slider-labels">
+                                    <span class="lbl-1">Премиум</span>
+                                    <span class="lbl-2">Баланс</span>
+                                    <span class="lbl-3 active" style="color: var(--accent-red);">Эко</span>
+                                </div>
+                            </div>
+
+                            <div class="radar-description">
+                                Товары с истекающим сроком со скидкой 50%.
+                            </div>
+
+                            <!-- Eco Impact Box -->
+                            <div class="eco-impact-box">
+                                <i class="fa-solid fa-seedling text-green animate-bounce"></i>
+                                <div class="eco-impact-text">
+                                    <span class="eco-title">Эко-эффект:</span>
+                                    <span class="eco-metrics">Спасено 600г продуктов</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Price summary -->
+                        <div class="price-summary">
+                            <div class="price-row">
+                                <span>Товары</span>
+                                <span>390 ₽</span>
+                            </div>
+                            <div class="price-row text-green">
+                                <span>Скидка за сроки</span>
+                                <span>-195 ₽</span>
+                            </div>
+                            <div class="price-row">
+                                <span>Доставка</span>
+                                <span class="text-green">БЕСПЛАТНО</span>
+                            </div>
+                            <hr class="summary-divider">
+                            <div class="price-row total-row">
+                                <span>Итого</span>
+                                <span>195 ₽</span>
+                            </div>
+                        </div>
+
+                        <!-- Replacement Rules Selector -->
+                        <div class="replacement-rules">
+                            <label><i class="fa-solid fa-rotate"></i> Замена товара:</label>
+                            <select disabled>
+                                <option selected>Убрать из чека без звонков</option>
+                                <option>Заменить на аналогичный</option>
+                            </select>
+                        </div>
+
+                        <!-- Checkout Button Mockup -->
+                        <button class="btn btn-primary btn-block" onclick="showToast('Имитация: Заказ отправлен на сборку!', 'success')">
+                            Оформить заказ <i class="fa-solid fa-circle-check"></i>
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: PICKER (🧺 СБОРЩИК) ==================== -->
+        <section id="picker-view" class="view-section">
+            <div class="picker-layout">
+                <!-- Left panel: Order info and Checklist -->
+                <div class="picker-panel order-checklist-panel">
+                    <div class="panel-header">
+                        <div class="order-meta-info">
+                            <span class="order-number">Заказ #1082</span>
+                            <span class="order-time-limit"><i class="fa-solid fa-clock text-orange"></i> Сборка до 22:45</span>
+                        </div>
+                        <div class="picker-rule-badge">
+                            Режим: <span class="badge badge-green">Эко</span>
+                        </div>
+                    </div>
+
+                    <!-- Picker shopping checklist (Exactly 2 items) -->
+                    <div class="picker-checklist-container">
+                        <h3>Список товаров:</h3>
+                        <div class="checklist-items">
+                            
+                            <!-- ITEM 1: DELIVERED STATE (СОБРАНО) -->
+                            <div class="checklist-item collected">
+                                <div class="checklist-left">
+                                    <div class="check-indicator" style="background-color: var(--accent-green); border-color: var(--accent-green); color: #080C14; display: flex; align-items: center; justify-content: center;"><i class="fa-solid fa-check"></i></div>
+                                    <div class="picker-prod-details">
+                                        <span class="picker-prod-title">🥛 Молоко 3.2%</span>
+                                        <span class="picker-prod-aisle"><i class="fa-solid fa-map-pin"></i> Ряд 2, Полка 3</span>
+                                    </div>
+                                </div>
+                                <div class="checklist-right">
+                                    <span class="picker-target-freshness" style="background-color: var(--accent-green-dim); color: var(--accent-green); border-color: rgba(0, 242, 148, 0.2)">Собрано: 55% свежести</span>
+                                    <i class="fa-solid fa-circle-check picker-status-icon text-green"></i>
+                                </div>
+                            </div>
+                            
+                            <!-- ITEM 2: WARNING / REPLACEMENT STATE (ВНИМАНИЕ) -->
+                            <div class="checklist-item active" style="border-color: var(--accent-orange); box-shadow: 0 0 10px rgba(245, 158, 11, 0.15);">
+                                <div class="checklist-left">
+                                    <div class="check-indicator" style="border-color: var(--accent-orange); color: var(--accent-orange); display: flex; align-items: center; justify-content: center;"><i class="fa-solid fa-exclamation text-orange"></i></div>
+                                    <div class="picker-prod-details">
+                                        <span class="picker-prod-title">🍓 Клубника 250г</span>
+                                        <span class="picker-prod-aisle"><i class="fa-solid fa-map-pin"></i> Ряд 1</span>
+                                    </div>
+                                </div>
+                                <div class="checklist-right">
+                                    <span class="picker-target-freshness" style="background-color: var(--accent-orange-dim); color: var(--accent-orange); border-color: rgba(245, 158, 11, 0.2)">Уценка 50%</span>
+                                    <i class="fa-solid fa-triangle-exclamation picker-status-icon text-orange"></i>
+                                </div>
+                            </div>
+                            
+                            <!-- WARNING DIALOGUE INTEGRATION -->
+                            <div style="background-color: var(--accent-orange-dim); border: 1px dashed var(--accent-orange); padding: 10px; border-radius: var(--radius-md); font-size: 0.74rem; line-height: 1.4; margin-top: -6px; color: var(--text-primary);">
+                                <strong class="text-orange"><i class="fa-solid fa-circle-info"></i> Внимание:</strong> Покупатель выбрал Эко-Тариф. Возьмите товар со скидкой 50% (за 150 ₽).
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Picker Actions -->
+                    <div class="picker-footer-actions">
+                        <div class="picker-progress">
+                            <div class="progress-bar-text">Собрано: 1 из 2 товаров</div>
+                            <div class="progress-bar-track">
+                                <div class="progress-bar-fill" style="width: 50%"></div>
+                            </div>
+                        </div>
+                        <button class="btn btn-success btn-block" disabled>
+                            Завершить сборку <i class="fa-solid fa-check-double"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right panel: Scanner emulator -->
+                <div class="picker-panel shelf-scanner-panel">
+                    <div class="panel-header">
+                        <h3><i class="fa-solid fa-qrcode text-cyan"></i> Терминал сборщика</h3>
+                    </div>
+
+                    <div class="scanner-emulation-box">
+                        <!-- Barcode Scanner view Mockup -->
+                        <div class="scanner-window" style="height: 220px; border-color: var(--border-color);">
+                            <div class="scanner-target-box" style="border-color: rgba(255,255,255,0.15);"></div>
+                            
+                            <div class="scanner-video-mock">
+                                <i class="fa-solid fa-camera scanner-barcode-icon" style="color: var(--text-muted);"></i>
+                                <span class="scanner-status-text" style="text-align: center; max-width: 280px; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4;">
+                                    Сканируйте штрихкод товара.
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Shelf view / Scannable items visual mockup -->
+                        <div class="shelf-simulation">
+                            <h4>Партии товара на полке:</h4>
+                            <p class="shelf-tip">Автоматическая верификация срока годности по штрихкоду.</p>
+                            
+                            <div class="shelf-products-grid" id="shelf-products-container" style="border-style: solid; background-color: transparent;">
+                                <div class="shelf-items-row">
+                                    
+                                    <!-- Option 1 -->
+                                    <div class="shelf-item-card" style="opacity: 0.6;">
+                                        <span class="shelf-item-emoji">🍓</span>
+                                        <span class="shelf-item-name">Клубника 99%</span>
+                                        <span class="shelf-item-freshness badge-fresh">Свежая</span>
+                                        <span class="shelf-item-date">300 ₽</span>
+                                    </div>
+                                    
+                                    <!-- Option 2 -->
+                                    <div class="shelf-item-card" style="border-color: var(--accent-orange); box-shadow: 0 0 12px rgba(245, 158, 11, 0.15);">
+                                        <span class="shelf-item-emoji">🍓</span>
+                                        <span class="shelf-item-name">Клубника 60%</span>
+                                        <span class="shelf-item-freshness badge-expiry">Уценка 50%</span>
+                                        <span class="shelf-item-date" style="color: var(--accent-orange); font-weight: 600;">150 ₽</span>
+                                    </div>
+                                    
+                                    <!-- Option 3 -->
+                                    <div class="shelf-item-card" style="opacity: 0.6;">
+                                        <span class="shelf-item-emoji">🍓</span>
+                                        <span class="shelf-item-name">Клубника 80%</span>
+                                        <span class="shelf-item-freshness badge-medium">Спелая</span>
+                                        <span class="shelf-item-date">240 ₽</span>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: MANAGER (📊 УПРАВЛЯЮЩИЙ) ==================== -->
+        <section id="manager-view" class="view-section">
+            <div class="manager-dashboard">
+                <!-- Real-time Stats Cards -->
+                <div class="stats-row">
+                    <div class="dashboard-card stat-card glow-green">
+                        <div class="stat-icon bg-green-dim"><i class="fa-solid fa-leaf text-green"></i></div>
+                        <div class="stat-content">
+                            <span class="stat-label">Спасено продуктов</span>
+                            <h3 class="stat-value">342.8 кг</h3>
+                            <span class="stat-sub text-green"><i class="fa-solid fa-caret-up"></i> +12%</span>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card stat-card glow-orange">
+                        <div class="stat-icon bg-orange-dim"><i class="fa-solid fa-piggy-bank text-orange"></i></div>
+                        <div class="stat-content">
+                            <span class="stat-label">Выдано скидок</span>
+                            <h3 class="stat-value">45,180 ₽</h3>
+                            <span class="stat-sub text-orange"><i class="fa-solid fa-chart-line"></i> 28% заказов</span>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card stat-card glow-cyan">
+                        <div class="stat-icon bg-cyan-dim"><i class="fa-solid fa-percent text-cyan"></i></div>
+                        <div class="stat-content">
+                            <span class="stat-label">Эффективность</span>
+                            <h3 class="stat-value">94.2%</h3>
+                            <span class="stat-sub text-cyan"><i class="fa-solid fa-circle-check"></i> Потери снижены</span>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card stat-card glow-purple">
+                        <div class="stat-icon bg-purple-dim"><i class="fa-solid fa-star text-purple"></i></div>
+                        <div class="stat-content">
+                            <span class="stat-label">Свежесть доставок</span>
+                            <h3 class="stat-value">98.4%</h3>
+                            <span class="stat-sub text-purple"><i class="fa-solid fa-face-smile"></i> Отличный индекс</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graphs & Analytics Grid -->
+                <div class="analytics-grid">
+                    <!-- Left: Waste reduction graph -->
+                    <div class="dashboard-card chart-container-card">
+                        <div class="chart-header">
+                            <h3><i class="fa-solid fa-chart-area text-green"></i> Динамика списаний</h3>
+                            <div class="chart-legend">
+                                <span class="leg-item"><span class="color-dot bg-red"></span> Без Радара</span>
+                                <span class="leg-item"><span class="color-dot bg-green"></span> С Радаром</span>
+                            </div>
+                        </div>
+                        <div class="svg-chart-wrapper">
+                            <!-- Visual SVG Chart -->
+                            <svg viewBox="0 0 600 220" class="svg-chart">
+                                <!-- Grid Lines -->
+                                <line x1="40" y1="20" x2="580" y2="20" stroke="#1f293d" stroke-dasharray="4"/>
+                                <line x1="40" y1="70" x2="580" y2="70" stroke="#1f293d" stroke-dasharray="4"/>
+                                <line x1="40" y1="120" x2="580" y2="120" stroke="#1f293d" stroke-dasharray="4"/>
+                                <line x1="40" y1="170" x2="580" y2="170" stroke="#1f293d" stroke-dasharray="4"/>
+                                <line x1="40" y1="200" x2="580" y2="200" stroke="#2a364f"/>
+
+                                <!-- Chart Labels Y -->
+                                <text x="15" y="25" fill="#6b7280" font-size="10">80 кг</text>
+                                <text x="15" y="75" fill="#6b7280" font-size="10">50 кг</text>
+                                <text x="15" y="125" fill="#6b7280" font-size="10">30 кг</text>
+                                <text x="15" y="175" fill="#6b7280" font-size="10">10 кг</text>
+                                <text x="20" y="204" fill="#6b7280" font-size="10">0</text>
+
+                                <!-- X Axis Labels -->
+                                <text x="60" y="218" fill="#6b7280" font-size="10">Пн</text>
+                                <text x="140" y="218" fill="#6b7280" font-size="10">Вт</text>
+                                <text x="220" y="218" fill="#6b7280" font-size="10">Ср</text>
+                                <text x="300" y="218" fill="#6b7280" font-size="10">Чт</text>
+                                <text x="380" y="218" fill="#6b7280" font-size="10">Пт</text>
+                                <text x="460" y="218" fill="#6b7280" font-size="10">Сб</text>
+                                <text x="540" y="218" fill="#6b7280" font-size="10">Вс</text>
+
+                                <!-- Area/Line Red (Without Radar - High Waste) -->
+                                <path d="M 60,60 L 140,50 L 220,70 L 300,55 L 380,40 L 460,30 L 540,25" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M 60,60 L 140,50 L 220,70 L 300,55 L 380,40 L 460,30 L 540,25 L 540,200 L 60,200 Z" fill="url(#red-grad)" opacity="0.06"/>
+
+                                <!-- Area/Line Green (With Radar - Low Waste, High Eco Sale) -->
+                                <path d="M 60,180 L 140,165 L 220,150 L 300,120 L 380,110 L 460,85 L 540,60" fill="none" stroke="#00F294" stroke-width="3" stroke-linecap="round" class="chart-line-anim"/>
+                                <path d="M 60,180 L 140,165 L 220,150 L 300,120 L 380,110 L 460,85 L 540,60 L 540,200 L 60,200 Z" fill="url(#green-grad)" opacity="0.15" class="chart-area-anim"/>
+
+                                <!-- Gradients definitions -->
+                                <defs>
+                                    <linearGradient id="green-grad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#00F294"/>
+                                        <stop offset="100%" stop-color="#00F294" stop-opacity="0"/>
+                                    </linearGradient>
+                                    <linearGradient id="red-grad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#ef4444"/>
+                                        <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Right: Live Feed / Activity log -->
+                    <div class="dashboard-card log-container-card">
+                        <div class="chart-header">
+                            <h3><i class="fa-solid fa-list-ul text-cyan"></i> События супермаркета</h3>
+                            <span class="live-indicator"><span class="live-dot"></span> LIVE</span>
+                        </div>
+                        <div class="activity-log" id="dashboard-activity-log">
+                            <div class="log-item">
+                                <span class="log-time">22:15</span>
+                                <span class="log-text">Заказ #1082 оформлен (195 ₽).</span>
+                            </div>
+                            <div class="log-item">
+                                <span class="log-time">22:10</span>
+                                <span class="log-text">Списано 1.4 кг клубники.</span>
+                            </div>
+                            <div class="log-item">
+                                <span class="log-time">22:02</span>
+                                <span class="log-text">Заказ #1081 доставлен курьером.</span>
+                            </div>
+                            <div class="log-item">
+                                <span class="log-time">21:55</span>
+                                <span class="log-text">Товар Сёмга добавлен в каталог.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Supermarket Inventory & Active Orders Control Panel -->
+                <div class="dashboard-card orders-table-card">
+                    <div class="chart-header">
+                        <h3><i class="fa-solid fa-boxes-packing text-purple"></i> Мониторинг заказов</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="orders-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Время</th>
+                                    <th>Покупатель</th>
+                                    <th>Режим</th>
+                                    <th>Сборщик</th>
+                                    <th>Курьер</th>
+                                    <th>Статус</th>
+                                    <th>Свежесть</th>
+                                    <th>Сумма</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="active-tr">
+                                    <td><strong>#1082</strong></td>
+                                    <td>22:15</td>
+                                    <td>Алексей</td>
+                                    <td><span class="badge badge-green">Эко</span></td>
+                                    <td>Иван С.</td>
+                                    <td>Сергей В.</td>
+                                    <td><span class="status-pill assembling"><i class="fa-solid fa-spinner fa-spin"></i> Собирается</span></td>
+                                    <td><span class="text-orange">55% - 60%</span></td>
+                                    <td><strong>195 ₽</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>#1081</strong></td>
+                                    <td>21:30</td>
+                                    <td>Константин В.</td>
+                                    <td><span class="badge badge-blue">Баланс</span></td>
+                                    <td>Мария К.</td>
+                                    <td>Дмитрий К.</td>
+                                    <td><span class="status-pill delivered"><i class="fa-solid fa-circle-check"></i> Доставлен</span></td>
+                                    <td><span class="text-green">88%</span></td>
+                                    <td><strong>1,450 ₽</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>#1080</strong></td>
+                                    <td>21:05</td>
+                                    <td>Ирина Л.</td>
+                                    <td><span class="badge badge-purple">Премиум</span></td>
+                                    <td>Иван С.</td>
+                                    <td>Сергей В.</td>
+                                    <td><span class="status-pill delivered"><i class="fa-solid fa-circle-check"></i> Доставлен</span></td>
+                                    <td><span class="text-green">99%</span></td>
+                                    <td><strong>2,890 ₽</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Alert Overlay Toast -->
+    <div class="toast-notification" id="toast-notif">
+        <i class="fa-solid fa-bell"></i> <span id="toast-text">Оповещение системы</span>
+    </div>
+
+    <!-- Minimal Javascript -->
+    <script src="app.js"></script>
+</body>
+</html>
